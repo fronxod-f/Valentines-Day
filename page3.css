@@ -1,0 +1,148 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffc7d9;
+    font-family: "Inria Serif", serif;
+
+    height: 100vh;
+    width: 100vw;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    width: 351px;
+    height: 479px;
+    background: white;
+    border-radius: 42px;
+
+    box-shadow: 0 0 20px rgba(0,0,0,0.25);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 25px;
+}
+
+.title {
+    font-size: 28px;
+    color: #620029;
+    margin-bottom: 20px;
+}
+
+.grid {
+    width: 265px;
+    height: 265px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 64px);
+    grid-template-rows: repeat(4, 64px);
+    gap: 3px;
+}
+
+.tile {
+    width: 64px;
+    height: 64px;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.blank {
+    background: transparent;
+}
+
+.shake {
+    animation: shakeAnim 0.25s;
+}
+
+@keyframes shakeAnim {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+.v4-appear {
+    animation: v4EaseOut 0.6s ease-out forwards;
+}
+
+@keyframes v4EaseOut {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Fade out all tiles */
+.fade-out {
+    animation: fadeTiles 1.2s forwards;
+}
+
+@keyframes fadeTiles {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* Final full image container */
+.full-image {
+    position: absolute;
+    width: 256px;
+    height: 256px;
+    opacity: 0;
+    transition: opacity 1s ease-in;
+    pointer-events: none; /* Prevent interaction */
+    margin-top: 77px;
+}
+
+.full-image.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.final-text {
+    font-size: 22px;
+    color: #620029;
+    margin-top: 20px;
+    opacity: 0;
+    transition: opacity 1.5s ease-in;
+    pointer-events: none;
+}
+
+.final-text.show {
+    opacity: 1;
+}
+
+.page-enter {
+    animation: pageEnter 1.2s ease-out forwards;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+        filter: blur(4px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}

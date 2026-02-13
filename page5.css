@@ -1,0 +1,120 @@
+/* ===== PAGE LAYOUT ===== */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #691A4A;
+    height: 100vh;
+    width: 100vw;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ===== PAGE ENTER TRANSITION ===== */
+
+.page-enter {
+    animation: pageEnter 1.1s ease-out forwards;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+        filter: blur(4px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+/* ===== CARD CONTAINER ===== */
+
+.card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* ===== NAPKIN IMAGE + OVERLAY ===== */
+
+.napkin-wrapper {
+    position: relative;
+    width: 664px;
+    height: 472px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.napkin-img {
+    width: 664px;
+    height: 472px;
+    object-fit: contain;
+    display: block;
+}
+
+/* ===== IMAGE LAYER (independent) ===== */
+
+.reaction-img {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 160px;   /* bigger image */
+    height: auto;
+
+    pointer-events: none;
+}
+
+/* ===== TEXT LAYER (independent) ===== */
+
+.napkin-content {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 100px; /* BEFORE TAP */
+    pointer-events: none;
+}
+
+.line1 {
+    font-family: "Inria Serif", serif;
+    font-weight: 700;
+    font-size: 32px;
+    color: #620029;
+    margin-bottom: 16px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.line2 {
+    font-family: "Luxurious Script", cursive;
+    font-size: 96px;
+    color: #620029;
+    text-align: center;
+}
+
+/* Smooth transitions */
+.napkin-content {
+    transition: gap 0.4s ease;
+}
+
+.reaction-img {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.line1, .line2, #line3 {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}

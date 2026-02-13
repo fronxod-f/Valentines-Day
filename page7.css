@@ -1,0 +1,52 @@
+body {
+    margin: 0;
+    background-color: #EEE3CD;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.center-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.center-svg {
+    width: 300px;
+    height: auto;
+    cursor: pointer;
+
+    /* Smooth animation */
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.center-svg.animate-out {
+    transform: scale(0.8) rotateY(90deg);
+    opacity: 0;
+}
+
+.center-svg.animate-in {
+    transform: scale(1) rotateY(0deg);
+    opacity: 1;
+}
+
+/* ===== PAGE ENTER TRANSITION ===== */
+
+.page-enter {
+    animation: pageEnter 0.9s ease-out forwards;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0.2;
+        transform: scale(0.96);
+        filter: blur(4px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
